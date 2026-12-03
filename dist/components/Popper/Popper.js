@@ -166,13 +166,17 @@ export var Popper = function Popper(_ref6) {
       var placementDirection = resolvedPlacement !== null && resolvedPlacement !== void 0 && resolvedPlacement.startsWith("bottom") || resolvedPlacement !== null && resolvedPlacement !== void 0 && resolvedPlacement.startsWith("top") ? "vertical" : "horizontal";
       var arrowSize = placementDirection === "vertical" ? ARROW_WIDTH : ARROW_HEIGHT;
       var targetSize = (_ref7 = placementDirection === "vertical" ? (_targetRef$current = targetRef.current) === null || _targetRef$current === void 0 ? void 0 : _targetRef$current.offsetWidth : (_targetRef$current2 = targetRef.current) === null || _targetRef$current2 === void 0 ? void 0 : _targetRef$current2.offsetHeight) !== null && _ref7 !== void 0 ? _ref7 : 0;
+
+      // Сдвиг вдоль цели: у «-start» — назад, у «-end» — вперёд, иначе поппер уезжает от цели и стрелка упирается в
+      // его край
+      var isEndPlacement = !!(resolvedPlacement !== null && resolvedPlacement !== void 0 && resolvedPlacement.endsWith("-end"));
       if (targetSize < arrowSize + 2 * ARROW_PADDING) {
-        setSmallTargetOffsetSkidding(ARROW_PADDING + arrowSize / 2);
+        setSmallTargetOffsetSkidding((ARROW_PADDING + arrowSize / 2) * (isEndPlacement ? -1 : 1));
       }
     } else {
       setSmallTargetOffsetSkidding(0);
     }
-  }, [arrow, isEdgePlacement]);
+  }, [arrow, isEdgePlacement, resolvedPlacement]);
   React.useEffect(function () {
     if (resolvedPlacement) {
       onPlacementChange && onPlacementChange({

@@ -257,13 +257,19 @@ export const Popper = ({
           ? targetRef.current?.offsetWidth
           : targetRef.current?.offsetHeight) ?? 0;
 
+      // Сдвиг вдоль цели: у «-start» — назад, у «-end» — вперёд, иначе поппер уезжает от цели и стрелка упирается в
+      // его край
+      const isEndPlacement = !!resolvedPlacement?.endsWith("-end");
+
       if (targetSize < arrowSize + 2 * ARROW_PADDING) {
-        setSmallTargetOffsetSkidding(ARROW_PADDING + arrowSize / 2);
+        setSmallTargetOffsetSkidding(
+          (ARROW_PADDING + arrowSize / 2) * (isEndPlacement ? -1 : 1)
+        );
       }
     } else {
       setSmallTargetOffsetSkidding(0);
     }
-  }, [arrow, isEdgePlacement]);
+  }, [arrow, isEdgePlacement, resolvedPlacement]);
 
   React.useEffect(() => {
     if (resolvedPlacement) {
