@@ -83,10 +83,14 @@ const ARROW_PADDING = 8;
 const ARROW_WIDTH = 20;
 const ARROW_HEIGHT = 8;
 
+/**
+ * Поппер у края экрана сдвигается внутрь, с отступом от края: подсказка у кнопки справа не уходит за экран.
+ * Стрелка остаётся у якоря (модификатор arrow)
+ */
 const preventOverflowModifier: Modifier<string> = {
   name: "preventOverflow",
   options: {
-    mainAxis: false,
+    padding: 8,
   },
 };
 

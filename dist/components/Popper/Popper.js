@@ -17,10 +17,15 @@ import { useIsomorphicLayoutEffect } from "../../lib/useIsomorphicLayoutEffect";
 var ARROW_PADDING = 8;
 var ARROW_WIDTH = 20;
 var ARROW_HEIGHT = 8;
+
+/**
+ * Поппер у края экрана сдвигается внутрь, с отступом от края: подсказка у кнопки справа не уходит за экран.
+ * Стрелка остаётся у якоря (модификатор arrow)
+ */
 var preventOverflowModifier = {
   name: "preventOverflow",
   options: {
-    mainAxis: false
+    padding: 8
   }
 };
 var flipModifier = {
